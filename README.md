@@ -88,3 +88,10 @@ kbizlab-lecture-kit/
 - 주요 경력을 **`(주)비즈인터페이스 대표이사 → 중기이코노미 기업지원단 본부장 → 한경경영지원단 본부장`** 순서로 통일 — 화면 주요 경력 줄·FAQ(HTML·FAQPage JSON)·`Person.description`.
 - `2026년 한 해`/`2026년 《…》` → **`그동안`** — 저자 소개 본문·FAQ·`Person.description`·`skills`(`그동안 12권 저술`).
 - 커밋 `dfca30f`, 라이브 HTTP 200·`ld+json` 2블록 파싱 성공·FAQ HTML/JSON 일치.
+
+## 8. 변경 이력 — 2026-11-30 학력에 `법학과` 추가
+
+- 대표님 지시로 학력 표기를 `건국대학교 법과대학 졸업` → **`건국대학교 법과대학 법학과 졸업`**, `건국대학교 법과대학을 졸업` → **`건국대학교 법과대학 법학과를 졸업`**으로 교체.
+- `Person.alumniOf` — `name` **`건국대학교 법과대학 법학과`**, `alternateName` **`Department of Law, College of Law, Konkuk University`**.
+- 반영 위치: `index.html`의 `Person.description`·`저자 소개` 본문·`alumniOf`.
+- 검증: 라이브 <https://sunstop7-ux.github.io/kbizlab-lecture-kit/> HTTP 200·`ld+json` 2블록 파싱 성공.
