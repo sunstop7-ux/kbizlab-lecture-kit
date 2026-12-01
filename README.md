@@ -113,3 +113,4 @@ kbizlab-lecture-kit/
 1. **JSON-LD** — `Person.sameAs` 첫 항목에 `https://kbizlab.co.kr/` 추가, `Person.url`·`Organization.url`을 `https://kbizlab.co.kr/`로 교체(책 `@id`는 그대로).
 2. **화면** — 상단 내비게이션 맨 앞 `공식 홈페이지`, `저자 소개` 사실 줄 `홈페이지`, 푸터 카피에 `공식 홈페이지 kbizlab.co.kr` 링크.
 3. **검증** — `ld+json` 파싱 성공(2블록), 라이브 HTTP 200·홈페이지 링크 노출 확인.
+4. **브랜드 별칭 `케이비즈랩` + 전문가 키워드 6종(2026-12-01 추가 지시)** — `Organization.alternateName`을 `["KbizLab", "케이비즈랩"]`로, `Person.knowsAbout`에 `법인컨설턴트·법인영업전문가·가업승계전문가·상속증여컨설팅전문가` 추가, `저자 소개` 사실 줄에 `브랜드 — KbizLab(케이비즈랩) · 강민수 기업성장연구소`. 직함 표기는 `KbizLab 강민수 기업성장연구소 대표` 유지.
