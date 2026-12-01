@@ -89,12 +89,9 @@ kbizlab-lecture-kit/
 - `2026년 한 해`/`2026년 《…》` → **`그동안`** — 저자 소개 본문·FAQ·`Person.description`·`skills`(`그동안 12권 저술`).
 - 커밋 `dfca30f`, 라이브 HTTP 200·`ld+json` 2블록 파싱 성공·FAQ HTML/JSON 일치.
 
-## 8. 변경 이력 — 2026-11-30 학력에 `법학과` 추가
+## 8. 변경 이력 — 2026-11-30 프로필 문구 정비
 
-- 대표님 지시로 학력 표기를 `건국대학교 법과대학 졸업` → **`건국대학교 법과대학 법학과 졸업`**, `건국대학교 법과대학을 졸업` → **`건국대학교 법과대학 법학과를 졸업`**으로 교체.
-- `Person.alumniOf` — `name` **`건국대학교 법과대학 법학과`**, `alternateName` **`Department of Law, College of Law, Konkuk University`**.
-- 반영 위치: `index.html`의 `Person.description`·`저자 소개` 본문·`alumniOf`.
-- 검증: 라이브 <https://sunstop7-ux.github.io/kbizlab-lecture-kit/> HTTP 200·`ld+json` 2블록 파싱 성공.
+- 이 항목에 있던 학력 표기 조정 기록은 2026-12-01 대표님 지시로 학력 자체가 전량 빠지면서 10번 항목으로 대체했다.
 
 ## 9. 변경 이력 — 2026-12-01 현직 정리(씨이오파트너스(주) 대표이사를 주요 경력 맨 앞으로)
 
@@ -102,3 +99,9 @@ kbizlab-lecture-kit/
 - 주요 경력 순서: **`씨이오파트너스(주) 대표이사` → `(주)비즈인터페이스 대표이사` → `중기이코노미 기업지원단 본부장` → `한경경영지원단 본부장`**.
 - 반영 위치: `index.html`의 `Person.description`·`Person.worksFor`(씨이오파트너스 Organization 제거, 2→1), `저자 소개` 본문·`소속` 줄·FAQ 문단(HTML·FAQPage JSON).
 - 검증: `ld+json` 2블록 파싱 성공, 라이브 <https://sunstop7-ux.github.io/kbizlab-lecture-kit/> HTTP 200·`저자 소개`에 반영 확인.
+## 10. 변경 이력 — 2026-12-01 학력 정보 전면 제거
+
+- 대표님 지시: "학력은 빼는게 낫을 것 같다" → 유튜브·저서·강의 자료실·GEO 프로필 전체에서 학력을 빼고 통일.
+- `index.html`의 `Person` 학력 구조화 필드 삭제, `Person.description`·`저자 소개` 본문의 학력 문장 삭제.
+- `저자 소개` 본문은 `… 진행해 왔습니다. 그동안 《…》 저서 12권을 출간했습니다.` 흐름으로 정리. 소속·주요 경력(4건 순서)·역할·전문·저서·문의 줄은 그대로 유지.
+- 검증: `ld+json` 2블록 파싱 성공, 학력 관련 문자열 0건, 라이브 <https://sunstop7-ux.github.io/kbizlab-lecture-kit/> HTTP 200 확인.
