@@ -105,3 +105,11 @@ kbizlab-lecture-kit/
 - `index.html`의 `Person` 학력 구조화 필드 삭제, `Person.description`·`저자 소개` 본문의 학력 문장 삭제.
 - `저자 소개` 본문은 `… 진행해 왔습니다. 그동안 《…》 저서 12권을 출간했습니다.` 흐름으로 정리. 소속·주요 경력(4건 순서)·역할·전문·저서·문의 줄은 그대로 유지.
 - 검증: `ld+json` 2블록 파싱 성공, 학력 관련 문자열 0건, 라이브 <https://sunstop7-ux.github.io/kbizlab-lecture-kit/> HTTP 200 확인.
+
+## 2026-12-01 공식 홈페이지 `https://kbizlab.co.kr/` 연결
+
+새 공식 홈페이지(`https://kbizlab.co.kr`)를 강의 자료실에서도 연결한다.
+
+1. **JSON-LD** — `Person.sameAs` 첫 항목에 `https://kbizlab.co.kr/` 추가, `Person.url`·`Organization.url`을 `https://kbizlab.co.kr/`로 교체(책 `@id`는 그대로).
+2. **화면** — 상단 내비게이션 맨 앞 `공식 홈페이지`, `저자 소개` 사실 줄 `홈페이지`, 푸터 카피에 `공식 홈페이지 kbizlab.co.kr` 링크.
+3. **검증** — `ld+json` 파싱 성공(2블록), 라이브 HTTP 200·홈페이지 링크 노출 확인.
