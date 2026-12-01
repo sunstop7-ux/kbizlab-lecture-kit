@@ -95,3 +95,10 @@ kbizlab-lecture-kit/
 - `Person.alumniOf` — `name` **`건국대학교 법과대학 법학과`**, `alternateName` **`Department of Law, College of Law, Konkuk University`**.
 - 반영 위치: `index.html`의 `Person.description`·`저자 소개` 본문·`alumniOf`.
 - 검증: 라이브 <https://sunstop7-ux.github.io/kbizlab-lecture-kit/> HTTP 200·`ld+json` 2블록 파싱 성공.
+
+## 9. 변경 이력 — 2026-12-01 현직 정리(씨이오파트너스(주) 대표이사를 주요 경력 맨 앞으로)
+
+- 대표님 지시로 **현직은 `KbizLab 강민수 기업성장연구소 대표` 단독**으로 하고, `씨이오파트너스(주) 대표이사`는 **주요 경력의 맨 앞**으로 옮겼다.
+- 주요 경력 순서: **`씨이오파트너스(주) 대표이사` → `(주)비즈인터페이스 대표이사` → `중기이코노미 기업지원단 본부장` → `한경경영지원단 본부장`**.
+- 반영 위치: `index.html`의 `Person.description`·`Person.worksFor`(씨이오파트너스 Organization 제거, 2→1), `저자 소개` 본문·`소속` 줄·FAQ 문단(HTML·FAQPage JSON).
+- 검증: `ld+json` 2블록 파싱 성공, 라이브 <https://sunstop7-ux.github.io/kbizlab-lecture-kit/> HTTP 200·`저자 소개`에 반영 확인.
