@@ -1,0 +1,40 @@
+# robots.txt — KbizLab 강의·수강생 자료실
+# 이 자료실은 구독·댓글·구매 인증자에게만 링크를 보내는 비공개 배포 자료입니다.
+# 검색엔진과 AI 수집기 모두 색인하지 못하도록 전체를 막습니다.
+
+User-agent: *
+Disallow: /
+
+# 주요 검색·AI 수집기 (명시)
+User-agent: Googlebot
+Disallow: /
+
+User-agent: Yeti
+Disallow: /
+
+User-agent: Daumoa
+Disallow: /
+
+User-agent: Bingbot
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
