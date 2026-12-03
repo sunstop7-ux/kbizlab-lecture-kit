@@ -3,8 +3,8 @@
 법인경영·지배구조·자본구조·가업승계를 다루는 **KbizLab 강민수 기업성장연구소**의 법인컨설팅 강의 자료실입니다.
 수강생 여러분이 이 페이지의 링크만 열어도 강의 구조를 한눈에 이해하고, 필요한 자료를 바로 내려받을 수 있도록 정리했습니다.
 
-- 🌐 **웹 자료실(모바일·PC)**: <https://sunstop7-ux.github.io/kbizlab-lecture-kit/>
-- 📦 **전체 자료 한 번에 받기(ZIP)**: <https://github.com/sunstop7-ux/kbizlab-lecture-kit/archive/refs/heads/main.zip>
+- 🌐 **웹 자료실(모바일·PC)**: <https://kbizlab-lecture-kit.pages.dev/> (비밀번호: 안내받은 수강생 비밀번호)
+- 📦 **전체 자료 한 번에 받기(ZIP)**: <https://kbizlab-lecture-kit.pages.dev/downloads/kbizlab-lecture-kit.zip>
 - 💬 **강의·출강 문의**: 010-8353-6477 · sunstop7@gmail.com
 
 ---
@@ -47,9 +47,9 @@ kbizlab-lecture-kit/
 
 ## 3. 받는 방법 (3단계)
 
-1. **전체를 한 번에** 받으려면 → [ZIP 다운로드](https://github.com/sunstop7-ux/kbizlab-lecture-kit/archive/refs/heads/main.zip) 를 눌러 압축을 풉니다.
-2. **필요한 폴더만** 받으려면 → 위 표에서 폴더를 연 뒤, 원하는 파일을 열어 우측 상단 `Download raw file` 버튼을 누릅니다.
-3. **휴대폰에서 보기** → [웹 자료실](https://sunstop7-ux.github.io/kbizlab-lecture-kit/) 을 열면 앱 설치 없이 바로 볼 수 있습니다.
+1. **전체를 한 번에** 받으려면 → [ZIP 다운로드](https://kbizlab-lecture-kit.pages.dev/downloads/kbizlab-lecture-kit.zip) 를 눌러 압축을 풉니다.
+2. **필요한 폴더만** 받으려면 → 위 표에서 폴더를 연 뒤, 원하는 파일을 누르면 바로 열립니다(휴대폰은 길게 눌러 저장).
+3. **휴대폰에서 보기** → [웹 자료실](https://kbizlab-lecture-kit.pages.dev/) 을 열면 앱 설치 없이 바로 볼 수 있습니다.
 
 ---
 
