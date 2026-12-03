@@ -3,7 +3,7 @@
 법인경영·지배구조·자본구조·가업승계를 다루는 **KbizLab 강민수 기업성장연구소**의 법인컨설팅 강의 자료실입니다.
 수강생 여러분이 이 페이지의 링크만 열어도 강의 구조를 한눈에 이해하고, 필요한 자료를 바로 내려받을 수 있도록 정리했습니다.
 
-- 🌐 **웹 자료실(모바일·PC)**: <https://kbizlab-lecture-kit.pages.dev/> (비밀번호: 안내받은 수강생 비밀번호)
+- 🌐 **웹 자료실(모바일·PC)**: <https://kbizlab-lecture-kit.pages.dev/> — 비밀번호 없이 바로 열립니다.
 - 📦 **전체 자료 한 번에 받기(ZIP)**: <https://kbizlab-lecture-kit.pages.dev/downloads/kbizlab-lecture-kit.zip>
 - 💬 **강의·출강 문의**: 010-8353-6477 · sunstop7@gmail.com
 
