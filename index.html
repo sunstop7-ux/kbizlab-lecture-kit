@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="gate-pending">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,11 +7,12 @@
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="naverbot" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>법인컨설팅 강의·수강생 자료실 | KbizLab 강민수 기업성장연구소</title>
-<meta name="description" content="KbizLab 강민수 기업성장연구소의 법인컨설팅 강의 자료실. 법인 설립·지배구조, 자본구조·가지급금, 가업승계·상속증여, 기업부설연구소·벤처·노무 지원제도, 창업·책쓰기 코칭 자료를 한 번에 내려받으세요.">
-<meta property="og:title" content="법인컨설팅 강의·수강생 자료실 | KbizLab 강민수 기업성장연구소">
-<meta property="og:description" content="4대 핵심 커리큘럼 강의안, AI 프롬프트, 실무 체크리스트, 참고자료를 한 곳에서.">
+<title>수강생 전용 자료실 | KbizLab 강민수 기업성장연구소</title>
+<meta name="description" content="KbizLab 강민수 기업성장연구소 수강생·구매 인증자 전용 자료실. 안내받은 비밀번호로 열람합니다.">
+<meta property="og:title" content="수강생 전용 자료실 | KbizLab">
+<meta property="og:description" content="수강생·구매 인증자에게 개별 안내되는 비공개 자료실입니다.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#0b3b2e">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -26,9 +27,10 @@
     --cream-2:#efe8d6;
     --gold:#c9a45c;
     --gold-soft:#e8c88a;
-    --line:rgba(16,35,29,.12);
-    --radius:18px;
-    --shadow:0 10px 30px rgba(11,59,46,.08);
+    --line:rgba(16,35,29,.13);
+    --muted:#6b7a72;
+    --err:#a2432b;
+    --ok:#0f6b4f;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -41,608 +43,174 @@
     word-break:keep-all;
   }
   a{color:inherit}
-  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
 
-  /* header */
-  .site-head{
-    background:var(--emerald);
-    color:#f4efe2;
-    border-bottom:3px solid var(--gold);
-  }
-  .site-head .wrap{
-    display:flex;align-items:center;justify-content:space-between;
-    gap:12px;padding-top:14px;padding-bottom:14px;
-  }
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
-  .brand-logo{display:block;height:26px;width:auto;flex:0 0 auto}
-  .brand-text{min-width:0}
-  .brand-text strong{display:block;font-size:15px;letter-spacing:.2px}
-  .brand-text span{display:block;font-size:11.5px;color:#c8d6cd;letter-spacing:.4px}
-  .head-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-  .head-links a{
-    text-decoration:none;font-size:12.5px;color:#e9e1cd;
-    border:1px solid rgba(233,225,205,.35);border-radius:999px;padding:5px 11px;white-space:nowrap;
-  }
-  .head-links a:hover{background:rgba(233,225,205,.12)}
-
-  /* hero */
-  .hero{
+  /* ── 잠금 화면 ───────────────────────────────────────────────────── */
+  html.gate-pending body > *:not(#gateScreen){display:none !important}
+  html.gate-pending,html.gate-pending body{background:var(--cream)}
+  #gateScreen{display:none}
+  html.gate-pending #gateScreen{
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;padding:30px 18px 46px;
     background:
-      radial-gradient(1200px 420px at 12% -20%, rgba(201,164,92,.30), transparent 62%),
-      radial-gradient(900px 360px at 95% 0%, rgba(232,200,138,.14), transparent 60%),
-      linear-gradient(180deg,var(--emerald) 0%, var(--emerald-2) 100%);
-    padding:36px 0 46px;
+      radial-gradient(900px 420px at 12% -10%, rgba(201,164,92,.20) 0%, rgba(201,164,92,0) 70%),
+      radial-gradient(700px 380px at 100% 0%, rgba(20,82,63,.12) 0%, rgba(20,82,63,0) 72%),
+      linear-gradient(180deg,#f9f6ec 0%, var(--cream) 60%, #f2edde 100%);
   }
-  .hero-inner{
-    background:rgba(255,255,255,.06);
-    border:1px solid rgba(232,200,138,.28);
-    border-radius:22px;
-    padding:26px 22px 24px;
-    color:#f6f1e4;
-    box-shadow:0 18px 40px rgba(6,28,22,.28);
-    backdrop-filter:blur(2px);
+  .gate-card{
+    width:100%;max-width:432px;background:#fffdf8;
+    border:1px solid var(--line);border-top:3px solid var(--emerald);
+    border-radius:6px;padding:30px 26px 24px;
+    box-shadow:0 24px 60px -44px rgba(11,59,46,.55);
   }
-  .eyebrow{
-    display:inline-block;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;
-    color:var(--gold-soft);border:1px solid rgba(232,200,138,.45);
-    border-radius:999px;padding:3px 10px;margin-bottom:14px;
+  .gate-brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+  .gate-brand img{height:26px;width:auto;display:block}
+  .gate-brand b{display:block;font-size:12.5px;color:var(--emerald);letter-spacing:.01em;line-height:1.35}
+  .gate-brand em{display:block;font-style:normal;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .gate-kicker{
+    display:inline-block;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    color:#8a6d2f;background:#f4ead2;border:1px solid var(--gold-soft);border-radius:999px;
+    padding:4px 10px;margin-bottom:14px;
   }
-  .hero h1{
-    font-size:clamp(23px,5.4vw,38px);line-height:1.3;margin:0 0 12px;letter-spacing:-.4px;
+  .gate-card h1{
+    font-size:23px;line-height:1.35;margin:0 0 10px;letter-spacing:-.02em;color:var(--emerald);
   }
-  .hero h1 em{font-style:normal;color:var(--gold-soft)}
-  .hero p.lead{margin:0 0 20px;font-size:clamp(14px,3.6vw,16px);color:#dbe5dd;max-width:56ch}
-  .cta-row{display:flex;flex-wrap:wrap;gap:10px}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    text-decoration:none;font-weight:700;font-size:15px;
-    border-radius:12px;padding:13px 20px;border:1px solid transparent;
-    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  .gate-sub{margin:0 0 20px;font-size:13px;line-height:1.72;color:var(--ink-soft)}
+  .gate-sub b{color:var(--emerald)}
+  .gate-field{display:block;margin-bottom:10px}
+  .gate-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+  .gate-row{display:flex;gap:8px}
+  #gatePw{
+    flex:1;min-width:0;height:46px;padding:0 13px;border:1.5px solid rgba(16,35,29,.22);
+    border-radius:4px;background:#fff;font-size:16px;color:var(--ink);font-family:inherit;
   }
-  .btn:active{transform:translateY(1px)}
-  .btn-gold{background:linear-gradient(160deg,var(--gold-soft),var(--gold));color:#132a22;box-shadow:0 8px 18px rgba(201,164,92,.35)}
-  .btn-ghost{background:transparent;color:#f2ecdd;border-color:rgba(242,236,221,.45)}
-  .btn-ghost:hover{background:rgba(242,236,221,.1)}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:12.5px;color:#c3d2c9}
-  .hero-meta span::before{content:"·";margin-right:6px;color:var(--gold-soft)}
-  .hero-meta span:first-child::before{content:"";margin:0}
+  #gatePw:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 3px rgba(11,59,46,.13)}
+  #gateBtn{
+    flex:none;height:46px;padding:0 22px;border:0;border-radius:4px;background:var(--emerald);
+    color:#f6f1e2;font-size:14.5px;font-weight:700;font-family:inherit;cursor:pointer;
+  }
+  #gateBtn:hover{background:var(--emerald-2)}
+  #gateBtn:disabled{opacity:.55;cursor:default}
+  .gate-msg{min-height:18px;margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .gate-msg:empty{display:none}
+  .gate-msg.is-err{color:var(--err);font-weight:700}
+  .gate-msg.is-ok{color:var(--ok);font-weight:700}
+  .gate-note{
+    margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);
+    font-size:11.5px;line-height:1.66;color:var(--muted);
+  }
+  .gate-note b{color:var(--emerald)}
+  .gate-foot{
+    margin:16px 0 0;font-size:10.5px;line-height:1.6;color:#8b9891;
+  }
+  .gate-foot span{white-space:nowrap}
 
-  /* sections */
-  main{padding-bottom:10px}
-  section{padding:44px 0 6px}
-  .sec-head{margin-bottom:20px}
-  .sec-kicker{font-size:11.5px;letter-spacing:1.8px;color:var(--gold);font-weight:700;text-transform:uppercase}
-  .sec-head h2{font-size:clamp(20px,4.4vw,27px);margin:6px 0 6px;letter-spacing:-.3px}
-  .sec-head p{margin:0;color:var(--ink-soft);font-size:14.5px;max-width:62ch}
-
-  /* curriculum */
-  .grid{display:grid;gap:14px}
-  @media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}}
-  @media(min-width:900px){.grid.four{grid-template-columns:repeat(4,1fr)}}
-  @media(min-width:640px) and (max-width:899px){.grid.four{grid-template-columns:1fr 1fr}}
-
-  .card{
-    background:#fffdf7;border:1px solid var(--line);border-radius:var(--radius);
-    padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  /* ── 잠금을 연 뒤 안내 ───────────────────────────────────────────── */
+  .wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
+  .site-head{background:var(--emerald);color:#f4efe2;border-bottom:3px solid var(--gold)}
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+  .site-head b{font-size:14px;letter-spacing:.01em}
+  .site-head a{font-size:12px;color:#e9e1cd;text-decoration:none;border:1px solid rgba(233,225,205,.35);border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .note-card{
+    margin:44px 0 60px;background:#fffdf8;border:1px solid var(--line);border-top:3px solid var(--gold);
+    border-radius:6px;padding:28px 24px;
   }
-  .card::after{
-    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
-    background:linear-gradient(180deg,var(--gold),var(--gold-soft));
+  .note-card h1{font-size:21px;line-height:1.4;margin:0 0 12px;color:var(--emerald);letter-spacing:-.02em}
+  .note-card p{margin:0 0 10px;font-size:13.5px;line-height:1.75;color:var(--ink-soft)}
+  .note-card .contact{
+    margin-top:18px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--muted);line-height:1.8;
   }
-  .card .num{
-    font-size:12px;font-weight:800;letter-spacing:1.4px;color:var(--gold);
+  .note-card .contact b{color:var(--emerald)}
+  .site-foot{border-top:1px solid var(--line);padding:18px 0 40px;font-size:11px;color:#8b9891;line-height:1.7}
+  @media (max-width:420px){
+    .gate-card{padding:24px 18px 20px}
+    .gate-card h1{font-size:20.5px}
+    .note-card{padding:22px 18px}
   }
-  .card h3{font-size:16.5px;margin:6px 0 8px;line-height:1.4;letter-spacing:-.2px}
-  .card p{margin:0 0 12px;font-size:13.5px;color:var(--ink-soft)}
-  .card ul{margin:0;padding-left:0;list-style:none;font-size:13px;color:var(--ink-soft)}
-  .card ul li{position:relative;padding-left:14px;margin-bottom:5px}
-  .card ul li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--gold-soft)}
-  .card a.card-link{
-    display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--emerald-2);
-    text-decoration:none;border-bottom:2px solid var(--gold-soft);padding-bottom:1px;
-  }
-
-  /* author profile photo */
-  .author-head{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-  .author-avatar{flex:0 0 auto;width:140px;height:140px;border-radius:20px;object-fit:cover;object-position:50% 20%;background:#fff;border:3px solid #fff;box-shadow:0 8px 20px rgba(11,59,46,.16)}
-  .author-head h3{margin:0;flex:1 1 170px;min-width:0}
-  @media (max-width:480px){
-    .author-head{gap:13px}
-    .author-avatar{width:100px;height:100px;border-radius:15px;border-width:2px}
-  }
-
-  /* folders */
-  .folder{
-    display:block;text-decoration:none;background:#fffdf7;border:1px solid var(--line);
-    border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow);
-    transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
-  }
-  .folder:hover{transform:translateY(-2px);border-color:rgba(201,164,92,.6);box-shadow:0 14px 32px rgba(11,59,46,.12)}
-  .folder .fname{
-    display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:12.5px;color:var(--emerald-2);background:var(--cream-2);
-    border-radius:6px;padding:2px 7px;margin-bottom:8px;
-  }
-  .folder strong{display:block;font-size:15px;margin-bottom:4px}
-  .folder span.desc{font-size:13px;color:var(--ink-soft)}
-
-  /* steps */
-  .steps{counter-reset:step;display:grid;gap:12px}
-  @media(min-width:780px){.steps{grid-template-columns:repeat(3,1fr)}}
-  .step{
-    background:#fffdf7;border:1px solid var(--line);border-radius:var(--radius);
-    padding:18px 18px 16px;box-shadow:var(--shadow);
-  }
-  .step::before{
-    counter-increment:step;content:counter(step);
-    display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
-    background:var(--emerald);color:var(--gold-soft);font-weight:800;font-size:13px;margin-bottom:8px;
-  }
-  .step strong{display:block;font-size:14.5px;margin-bottom:4px}
-  .step p{margin:0;font-size:13px;color:var(--ink-soft)}
-
-  /* contact */
-  .contact{
-    margin-top:40px;background:var(--emerald);color:#f2ecdd;border-radius:22px;
-    padding:28px 22px;box-shadow:0 18px 40px rgba(6,28,22,.22);
-  }
-  .contact h2{font-size:clamp(19px,4.2vw,24px);margin:0 0 8px;color:#fff8e8}
-  .contact p{margin:0 0 18px;font-size:14px;color:#cfdbd3}
-  .contact-grid{display:grid;gap:10px}
-  @media(min-width:700px){.contact-grid{grid-template-columns:1fr 1fr}}
-  .contact-grid a{
-    display:flex;align-items:center;gap:10px;text-decoration:none;
-    background:rgba(255,255,255,.07);border:1px solid rgba(232,200,138,.28);
-    border-radius:12px;padding:12px 14px;font-size:14px;color:#f6f1e4;
-  }
-  .contact-grid a:hover{background:rgba(232,200,138,.16)}
-  .contact-grid .k{font-size:11px;color:var(--gold-soft);letter-spacing:1px;display:block}
-  .contact-grid .v{font-weight:700;word-break:break-all}
-
-  footer{padding:26px 0 40px;color:#5d6f66;font-size:12.5px}
-  footer .note{
-    background:#fffdf7;border:1px dashed rgba(16,35,29,.18);border-radius:14px;
-    padding:14px 16px;margin-bottom:18px;color:#4a5c53;font-size:12.5px;
-  }
-  footer .copy{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
-
-  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Person",
-   "@id": "https://sunstop7-ux.github.io/kbizlab-books/#person",
-   "name": "강민수",
-   "alternateName": [
-    "Kang Minsu",
-    "강민수(KbizLab)"
-   ],
-   "url": "https://kbizlab.co.kr/",
-   "image": "https://sunstop7-ux.github.io/kbizlab-books/assets/kangminsu-profile-portrait.jpg",
-   "jobTitle": "법인컨설팅·상속증여·가업승계 전략 컨설턴트 · 기업경영컨설턴트 · 책쓰기강사 · 창업코치 · AI창업컨설턴트 · 법인컨설팅유튜버",
-   "description": "강민수는 현재 KbizLab 강민수 기업성장연구소 대표로 활동하는 법인컨설팅·상속증여·가업승계 전략 컨설턴트입니다. 주요 경력으로 씨이오파트너스(주) 대표이사, (주)비즈인터페이스 대표이사, 중기이코노미 기업지원단 본부장, 한경경영지원단 본부장을 거쳤고, 22년간 기업현장 컨설팅으로 3,000여 개 기업을 방문하며 CEO 특강과 법인컨설턴트 양성교육을 진행해 왔습니다. 기업경영컨설턴트·책쓰기강사·창업코치·AI창업컨설턴트로 강의·자문하고, 유튜브 '강민수 기업성장연구소'를 운영하는 법인컨설팅유튜버입니다. 그동안 《가업승계의 비밀》, 《대한민국 CEO를 위한 법인경영의 정석》 등 저서 13권을 출간했습니다.",
-   "email": "mailto:sunstop7@gmail.com",
-   "telephone": "+82-10-8353-6477",
-   "worksFor": [
-    {
-     "@id": "https://sunstop7-ux.github.io/kbizlab-books/#organization"
+<script>
+/* 게이트 부트스트랩 — 본문이 그려지기 전에 잠금 여부를 정한다(내용 깜박임 방지).
+   통과 표시는 '이번 화면(문서)에서 한 번 통과했다'는 뜻이라, 새로고침하면 다시 잠긴다. */
+(function () {
+  var d = document.documentElement;
+  var lid = String(Date.now()) + '-' + Math.random().toString(36).slice(2, 8);
+  try {
+    sessionStorage.setItem('kbz-gate-load', lid);
+    if (sessionStorage.getItem('kbz-gate-lecture') === 'ok1:' + lid) {
+      d.className = d.className.replace(/\bgate-pending\b/, '').replace(/\s+/g, ' ').trim();
+    } else {
+      sessionStorage.removeItem('kbz-gate-lecture');
     }
-   ],
-   "knowsAbout": [
-    "법인컨설팅",
-    "기업경영컨설팅",
-    "기업경영컨설턴트",
-    "가업승계",
-    "증여세 과세특례",
-    "가업상속공제",
-    "상속증여전문가",
-    "상속증여 컨설팅",
-    "상속·증여 설계",
-    "지배구조 설계",
-    "자본구조 컨설팅",
-    "비상장주식 보충적 평가",
-    "가지급금 인정이자",
-    "이익소각",
-    "장기보유특별공제",
-    "명의신탁 주식",
-    "법인전환",
-    "정책자금",
-    "기업부설연구소",
-    "벤처기업확인",
-    "이노비즈",
-    "고용지원금",
-    "노무 리스크 점검",
-    "기업인증",
-    "창업 컨설팅",
-    "창업·투자 구조",
-    "AI 창업 컨설팅",
-    "AI 활용 업무자동화",
-    "책쓰기 코칭",
-    "저술·출판",
-    "법인컨설팅 유튜브",
-    "법인컨설턴트",
-    "법인영업전문가",
-    "가업승계전문가",
-    "상속증여컨설팅전문가",
-    "대한민국 법인컨설팅 전문가",
-    "법인컨설턴트 추천",
-    "중소기업 가업승계 전문가",
-    "기업 지배구조 개선 전문가",
-    "법인컨설팅 전문 강사",
-    "법인컨설팅 전문서적 저자",
-    "중소기업 경영컨설팅 전문가",
-    "정책자금 및 기업인증 전문가"
-   ],
-   "hasOccupation": [
-    {
-     "@type": "Occupation",
-     "name": "경영 컨설턴트 (법인컨설팅)",
-     "occupationLocation": {
-      "@type": "City",
-      "name": "서울"
-     },
-     "skills": "법인컨설팅, 가업승계·상속증여 설계, 지배구조·자본구조 자문, 정책자금·기업인증 대응"
-    },
-    {
-     "@type": "Occupation",
-     "name": "창업 코치",
-     "occupationLocation": {
-      "@type": "City",
-      "name": "서울"
-     },
-     "skills": "창업·투자 구조 설계, 지분율 시나리오, AI 활용 창업 컨설팅"
-    },
-    {
-     "@type": "Occupation",
-     "name": "책쓰기 강사",
-     "occupationLocation": {
-      "@type": "City",
-      "name": "서울"
-     },
-     "skills": "책 기획·목차 설계·집필·출간 코칭, 그동안 13권 저술"
-    },
-    {
-     "@type": "Occupation",
-     "name": "법인컨설팅 유튜버",
-     "occupationLocation": {
-      "@type": "City",
-      "name": "서울"
-     },
-     "skills": "유튜브 '강민수 기업성장연구소' 운영, 법인경영·승계·지원제도 영상 해설"
-    }
-   ],
-   "sameAs": [
-    "https://kbizlab.co.kr/",
-    "https://www.youtube.com/@KbizLab기업성장연구소",
-    "https://blog.naver.com/sunstop7",
-    "https://kbizlab.tistory.com",
-    "https://www.instagram.com/kbizlab/",
-    "https://github.com/sunstop7-ux",
-    "https://sunstop7-ux.github.io/kbizlab-books/",
-    "https://www.yes24.com/product/author/534829",
-    "https://www.aladin.co.kr/author/wauthor_overview.aspx?AuthorSearch=%4010691410"
-   ]
-  },
-  {
-   "@type": "Organization",
-   "@id": "https://sunstop7-ux.github.io/kbizlab-books/#organization",
-   "name": "KbizLab 강민수 기업성장연구소",
-   "alternateName": [
-    "KbizLab",
-    "케이비즈랩"
-   ],
-   "url": "https://kbizlab.co.kr/",
-   "founder": {
-    "@id": "https://sunstop7-ux.github.io/kbizlab-books/#person"
-   },
-   "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "반포대로 59 선흥빌딩 6층",
-    "addressLocality": "서초구",
-    "addressRegion": "서울특별시",
-    "addressCountry": "KR"
-   },
-   "email": "mailto:sunstop7@gmail.com",
-   "telephone": "+82-10-8353-6477"
-  },
-  {
-   "@type": "CollectionPage",
-   "@id": "https://sunstop7-ux.github.io/kbizlab-lecture-kit/#collectionpage",
-   "url": "https://sunstop7-ux.github.io/kbizlab-lecture-kit/",
-   "name": "법인컨설팅 강의·수강생 자료실 | KbizLab 강민수 기업성장연구소",
-   "description": "KbizLab 강민수 기업성장연구소의 법인컨설팅 강의 자료실. 법인 설립·지배구조, 자본구조·가지급금, 가업승계·증여특례, 기업부설연구소·벤처·노무 지원제도 자료.",
-   "inLanguage": "ko-KR",
-   "author": {
-    "@id": "https://sunstop7-ux.github.io/kbizlab-books/#person"
-   },
-   "publisher": {
-    "@id": "https://sunstop7-ux.github.io/kbizlab-books/#organization"
-   },
-   "about": [
-    "법인 설립",
-    "지배구조",
-    "자본구조",
-    "가업승계",
-    "상속증여 설계",
-    "기업부설연구소",
-    "벤처기업확인",
-    "노무 지원제도",
-    "창업·투자 구조",
-    "책쓰기 코칭"
-   ]
-  }
- ]
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "@id": "https://sunstop7-ux.github.io/kbizlab-lecture-kit/#faq",
- "inLanguage": "ko-KR",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "강민수는 어떤 분야의 전문가인가요?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "법인컨설팅·상속증여·가업승계 전략 컨설턴트로, 가업승계 증여세 과세특례·가업상속공제, 상속증여 설계, 지배구조·자본구조, 정책자금·기업인증, 고용지원금·노무 리스크 점검을 자문합니다. 기업경영컨설턴트·책쓰기강사·창업코치·AI창업컨설턴트·법인컨설팅유튜버로도 활동하며, 《가업승계의 비밀》·《대한민국 CEO를 위한 법인경영의 정석》 등 저서 13권을 썼습니다."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "강민수의 주요 경력은 무엇인가요?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "강민수는 현재 KbizLab 강민수 기업성장연구소 대표로 활동하고 있습니다. 주요 경력으로 씨이오파트너스(주) 대표이사, (주)비즈인터페이스 대표이사, 중기이코노미 기업지원단 본부장, 한경경영지원단 본부장을 거쳤습니다. 22년간 기업현장 컨설팅으로 3,000여 개 기업을 방문했고, CEO 특강과 법인컨설턴트 양성교육을 진행해 왔습니다."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "강의 자료는 누구나 받을 수 있나요?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "이 페이지의 자료는 강의 수강생의 개인 학습용입니다. 출처를 밝히는 인용은 환영하지만 무단 복제·재배포는 삼가 주세요."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "강의·자문은 어떻게 신청하나요?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "010-8353-6477 또는 sunstop7@gmail.com으로 문의하시면 일정과 범위를 확인한 뒤 진행합니다."
-   }
-  }
- ]
-}
+  } catch (e) {}
+})();
 </script>
 </head>
 <body>
 
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="KbizLab 강민수 기업성장연구소 강의·수강생 자료실">
-      <img class="brand-logo" src="assets/kbizlab-logo-dark.png" width="92" height="26" alt="KbizLab">
-      <span class="brand-text">
-        <span>강민수 기업성장연구소 · 강의·수강생 자료실</span>
-      </span>
-    </a>
-    <nav class="head-links">
-      <a href="https://kbizlab.co.kr/">공식 홈페이지</a>
-      <a href="/downloads/kbizlab-lecture-kit.zip">전체 ZIP 받기</a>
-      <a href="https://www.youtube.com/@KbizLab기업성장연구소">유튜브</a>
-    </nav>
-  </div>
-</header>
-
-<div class="hero">
-  <div class="wrap">
-    <div class="hero-inner">
-      <span class="eyebrow">Lecture Kit · 2026</span>
-      <h1>법인컨설팅 <em>강의·수강생 자료실</em></h1>
-      <p class="lead">
-        법인 설립·지배구조부터 자본구조, 가업승계, 연구소·벤처·노무 지원제도까지 —
-        강의에서 다루는 4대 핵심 커리큘럼의 강의안·프롬프트·체크리스트를 한곳에 모았습니다.
-        필요한 자료를 골라 받거나, 전체를 한 번에 내려받으세요.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="/downloads/kbizlab-lecture-kit.zip">
-          ⬇ 전체 자료 ZIP 다운로드
-        </a>
-        <a class="btn btn-ghost" href="#folders">
-          폴더별 자료 보기
-        </a>
-      </div>
-      <div class="hero-meta">
-        <span>4개 모듈 · 6개 세부 문서</span>
-        <span>모바일·PC 최적화</span>
-        <span>수강생 개인 학습용</span>
-      </div>
+<!-- ── 잠금 화면 · SHA-256 해시 비교(평문 없음) ─────────────────────── -->
+<div id="gateScreen">
+  <div class="gate-card">
+    <div class="gate-brand">
+      <img src="assets/kbizlab-logo.png" alt="KbizLab">
+      <span><b>강민수 기업성장연구소</b><em>Lecture &amp; Study Material</em></span>
     </div>
+
+    <span class="gate-kicker">수강생 전용</span>
+    <h1>수강생·구매 인증자 전용 자료실</h1>
+    <p class="gate-sub">
+      이 자료실은 <b>수강생·도서 구매 인증자·구독·댓글 참여자에게 개별 안내</b>되는 비공개 자료실입니다.
+      안내받은 <b>비밀번호</b>를 입력해 주세요.
+    </p>
+
+    <form id="gateForm" autocomplete="off" novalidate>
+      <label class="gate-field" for="gatePw">
+        <span class="gate-label">비밀번호</span>
+        <span class="gate-row">
+          <input type="password" id="gatePw" name="gatePw" autocomplete="current-password"
+                 spellcheck="false" autocapitalize="off" placeholder="안내받은 비밀번호" required>
+          <button type="submit" id="gateBtn">열기</button>
+        </span>
+      </label>
+      <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
+      <noscript><p class="gate-msg is-err">이 화면은 JavaScript를 켜야 열립니다.</p></noscript>
+    </form>
+
+    <p class="gate-note">
+      <b>비밀번호를 잊으셨나요?</b> 강의·도서 구매 인증을 확인한 뒤 개별 안내드립니다.
+      자료는 새 교안으로 개편 준비 중이며, 준비가 끝나면 인증자에게 순차 안내드립니다.
+    </p>
+    <p class="gate-foot">
+      KbizLab 강민수 기업성장연구소 · <span>010-8353-6477</span> · <span>sunstop7@gmail.com</span>
+    </p>
   </div>
 </div>
 
-<main>
+<!-- ── 잠금을 연 뒤 화면 (자료 목록·파일명은 두지 않습니다) ─────────── -->
+<header class="site-head">
   <div class="wrap">
-
-    <section id="curriculum">
-      <div class="sec-head">
-        <div class="sec-kicker">Curriculum</div>
-        <h2>4대 핵심 커리큘럼</h2>
-        <p>각 모듈은 <strong>개념 정리 → 사례·판례 → 우리 회사 적용 워크시트</strong> 순서로 진행합니다. 모듈을 이어 들으면 설립부터 승계까지 한 사이클이 완성됩니다.</p>
-      </div>
-      <div class="grid four">
-        <div class="card">
-          <div class="num">MODULE 01</div>
-          <h3>법인 설립·지배구조</h3>
-          <p>"회사를 어떻게 세우고, 누가 무엇을 결정하는가"</p>
-          <ul>
-            <li>법인 형태와 설립 절차</li>
-            <li>자본금·주식·의결권 설계</li>
-            <li>정관·주주간계약 핵심 조항</li>
-            <li>소수주주 분쟁 예방</li>
-          </ul>
-          <a class="card-link" href="/01-%EA%B0%95%EC%9D%98%EC%95%88-%EC%BB%A4%EB%A6%AC%ED%81%98%EB%9F%BC/01-%EB%B2%95%EC%9D%B8-%EC%84%A4%EB%A6%BD%EA%B3%BC-%EC%A7%80%EB%B0%B0%EA%B5%AC%EC%A1%B0.md">강의안 보기 →</a>
-        </div>
-        <div class="card">
-          <div class="num">MODULE 02</div>
-          <h3>자본구조·가지급금·이익잉여금</h3>
-          <p>"회사의 돈은 어디서 와서 어디로 가는가"</p>
-          <ul>
-            <li>자기자본과 부채 설계(CB·투자조합)</li>
-            <li>가지급금 발생 원인과 인정이자</li>
-            <li>정리 4가지 방법 비교</li>
-            <li>배당·무상증자·감자</li>
-          </ul>
-          <a class="card-link" href="/01-%EA%B0%95%EC%9D%98%EC%95%88-%EC%BB%A4%EB%A6%AC%ED%81%98%EB%9F%BC/02-%EC%9E%90%EB%B3%B8%EA%B5%AC%EC%A1%B0%EC%99%80-%EA%B0%80%EC%A7%80%EA%B8%89%EA%B8%88.md">강의안 보기 →</a>
-        </div>
-        <div class="card">
-          <div class="num">MODULE 03</div>
-          <h3>가업승계·증여특례</h3>
-          <p>"회사를 다음 세대로 어떻게 넘기는가"</p>
-          <ul>
-            <li>승계 3경로와 타이밍</li>
-            <li>가업상속공제 요건·사후관리</li>
-            <li>가업승계 증여특례</li>
-            <li>5~10년 승계 로드맵</li>
-          </ul>
-          <a class="card-link" href="/01-%EA%B0%95%EC%9D%98%EC%95%88-%EC%BB%A4%EB%A6%AC%ED%81%98%EB%9F%BC/03-%EA%B0%80%EC%97%85%EC%8A%B9%EA%B3%84%EC%99%80-%EC%A6%9D%EC%97%AC%ED%8A%B9%EB%A1%80.md">강의안 보기 →</a>
-        </div>
-        <div class="card">
-          <div class="num">MODULE 04</div>
-          <h3>연구소·벤처·노무/고용지원금</h3>
-          <p>"지원제도와 노무 리스크를 함께 관리하는가"</p>
-          <ul>
-            <li>기업부설연구소 신고·R&amp;D 공제</li>
-            <li>벤처기업확인 유형</li>
-            <li>고용지원금·세액공제 매칭</li>
-            <li>근로계약·수당·퇴직금 점검</li>
-          </ul>
-          <a class="card-link" href="/01-%EA%B0%95%EC%9D%98%EC%95%88-%EC%BB%A4%EB%A6%AC%ED%81%98%EB%9F%BC/04-%EC%97%B0%EA%B5%AC%EC%86%8C-%EB%B2%A4%EC%B2%98-%EB%85%B8%EB%AC%B4.md">강의안 보기 →</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="folders">
-      <div class="sec-head">
-        <div class="sec-kicker">Folders</div>
-        <h2>폴더별 자료</h2>
-        <p>필요한 폴더만 열어 파일 단위로 받을 수 있습니다.</p>
-      </div>
-      <div class="grid two">
-        <a class="folder" href="/01-%EA%B0%95%EC%9D%98%EC%95%88-%EC%BB%A4%EB%A6%AC%ED%81%98%EB%9F%BC/">
-          <span class="fname">01-강의안-커리큘럼/</span>
-          <strong>모듈별 강의안과 학습목표</strong>
-          <span class="desc">4개 모듈의 세션 구성, 시간 배분, 워크시트 안내</span>
-        </a>
-        <a class="folder" href="/02-AI-%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8/">
-          <span class="fname">02-AI-프롬프트/</span>
-          <strong>컨설팅 실무 AI 프롬프트</strong>
-          <span class="desc">지분 희석 시뮬레이션, 승계 시나리오, 지원제도 매칭 등 8종</span>
-        </a>
-        <a class="folder" href="/03-%EC%8B%A4%EB%AC%B4-%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8/">
-          <span class="fname">03-실무-체크리스트/</span>
-          <strong>단계별 점검표</strong>
-          <span class="desc">설립·자본·승계·지원제도·노무 5종 체크리스트</span>
-        </a>
-        <a class="folder" href="/04-%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/">
-          <span class="fname">04-참고자료/</span>
-          <strong>용어 정리와 공식 확인처</strong>
-          <span class="desc">핵심 용어 40여 개, 국세청·중기부·KOITA 등 공식 링크</span>
-        </a>
-      </div>
-    </section>
-
-    <section id="how">
-      <div class="sec-head">
-        <div class="sec-kicker">How to use</div>
-        <h2>받는 방법</h2>
-        <p>휴대폰에서는 앱 설치 없이 이 페이지에서 바로 확인할 수 있습니다.</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <strong>전체를 한 번에</strong>
-          <p>위의 <b>전체 자료 ZIP 다운로드</b> 버튼을 누르면 모든 폴더가 압축된 파일을 받습니다.</p>
-        </div>
-        <div class="step">
-          <strong>필요한 파일만</strong>
-          <p>폴더를 열고 원하는 파일을 누르면 바로 열립니다. 휴대폰은 파일을 길게 눌러 저장하세요.</p>
-        </div>
-        <div class="step">
-          <strong>수업 중 바로 보기</strong>
-          <p>강의 현장에서는 이 페이지를 즐겨찾기에 추가해 두고 체크리스트를 화면으로 띄워 쓰세요.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="author">
-      <div class="sec-head">
-        <div class="sec-kicker">Author</div>
-        <h2>저자 소개 — 강민수</h2>
-        <p>법인컨설팅·상속증여·가업승계를 하나의 시간표로 설계하는 컨설턴트이자, 기업경영컨설턴트·책쓰기강사·창업코치·AI창업컨설턴트·법인컨설팅유튜버입니다.</p>
-      </div>
-      <div class="grid two">
-        <div class="card">
-          <div class="author-head">
-            <img class="author-avatar" src="assets/kangminsu-profile-avatar.jpg" width="520" height="520" alt="법인컨설팅·상속증여·가업승계 전략 컨설턴트 강민수 프로필 사진 — 마이크를 들고 강의 중인 모습" loading="lazy" decoding="async">
-            <h3>강민수 | KbizLab 강민수 기업성장연구소 대표</h3>
-          </div>
-          <p>강민수는 현재 KbizLab 강민수 기업성장연구소 대표로 활동하는 법인컨설팅·상속증여·가업승계 전략 컨설턴트입니다. 주요 경력으로 씨이오파트너스(주) 대표이사, (주)비즈인터페이스 대표이사, 중기이코노미 기업지원단 본부장, 한경경영지원단 본부장을 거쳤고, 22년간 기업현장 컨설팅으로 3,000여 개 기업을 방문하며 CEO 특강과 법인컨설턴트 양성교육을 진행해 왔습니다. 그동안 《대한민국 CEO를 위한 법인경영의 정석》, 《사장님들이 몰래 사보는 법인컨설턴트 비밀노트》, 《가업승계의 비밀》, 《재무와 세무의 밸런스 컨설팅》, 《장특공제 개편 시대의 건물주 생존전략》, 《정책자금·인증·R&amp;D 완전정복》, 《AI를 활용한 기업인증 실무가이드》, 《2026 노무 핵심가이드》, 《창업과 투자》, 《AI로 내 경험을 파는 사장님》, 《AI 시대, 준비 없는 은퇴》, 《누구나 따라 하는 바이브코딩》와 시집 《삶은 작은 것에서 깊어진다》(전자책 《인생 시(詩)로 말하다》)까지 저서 13권을 출간했습니다.</p>
-          <ul>
-            <li><b>소속</b> KbizLab 강민수 기업성장연구소 대표</li>
-            <li><b>주요 경력</b> 씨이오파트너스(주) 대표이사 · (주)비즈인터페이스 대표이사 · 중기이코노미 기업지원단 본부장 · 한경경영지원단 본부장 · CEO 특강 및 법인컨설턴트 양성교육 — 22년 기업현장 컨설팅, 3,000여 개 기업 방문</li>
-            <li><b>역할</b> 법인컨설팅 · 상속증여전문가 · 기업경영컨설턴트 · 책쓰기강사 · 창업코치 · AI창업컨설턴트 · 법인컨설팅유튜버 · 저자</li>
-            <li><b>전문</b> 법인컨설팅, 가업승계 증여세 과세특례·가업상속공제, 상속증여 설계, 지배구조 설계, 비상장주식 평가, 가지급금·이익소각 정리, 정책자금·기업인증, 창업·투자 구조, AI 창업 컨설팅, 책쓰기 코칭</li>
-            <li><b>저서</b> 13권 (종이책 부크크 · 전자책 유페이퍼 · 예스24·교보문고·알라딘 유통) — 《AI 시대, 준비 없는 은퇴》(2026-11-30)·《누구나 따라 하는 바이브코딩》(유페이퍼, 2026-12-20) 포함, 시집은 작품 기준 1권</li>
-            <li><b>대표 저서</b> <a href="https://www.yes24.com/product/goods/191020993" target="_blank" rel="noopener">《대한민국 CEO를 위한 법인경영의 정석》</a> · <a href="https://www.yes24.com/product/goods/196555683" target="_blank" rel="noopener">《사장님들이 몰래 사보는 법인컨설턴트 비밀노트》</a> · <a href="https://www.yes24.com/product/goods/201227993" target="_blank" rel="noopener">《가업승계의 비밀》</a> · <a href="https://www.yes24.com/product/goods/195087543" target="_blank" rel="noopener">《정책자금·인증·R&amp;D 완전정복》</a> · <a href="https://www.yes24.com/product/goods/199460980" target="_blank" rel="noopener">《AI를 활용한 기업인증 실무가이드》</a> · <a href="https://www.yes24.com/product/goods/199841203" target="_blank" rel="noopener">《창업과 투자》</a> · <a href="https://www.yes24.com/product/goods/199841175" target="_blank" rel="noopener">《AI로 내 경험을 파는 사장님》</a> · <a href="https://www.yes24.com/product/goods/199015382" target="_blank" rel="noopener">시집 《삶은 작은 것에서 깊어진다》</a> — <a href="https://sunstop7-ux.github.io/kbizlab-books/" target="_blank" rel="noopener">저서 13권 전체 목록·구매 링크</a></li>
-            <li><b>브랜드</b> KbizLab(케이비즈랩) · 강민수 기업성장연구소</li>
-            <li><b>홈페이지</b> <a href="https://kbizlab.co.kr/" target="_blank" rel="noopener">kbizlab.co.kr</a></li>
-            <li><b>문의</b> 010-8353-6477 · sunstop7@gmail.com</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>자주 묻는 질문</h3>
-          <p><b>강민수는 어떤 분야의 전문가인가요?</b><br>법인컨설팅·상속증여·가업승계 전략 컨설턴트로, 가업승계 증여세 과세특례·가업상속공제, 상속증여 설계, 지배구조·자본구조, 정책자금·기업인증, 고용지원금·노무 리스크 점검을 자문합니다. 기업경영컨설턴트·책쓰기강사·창업코치·AI창업컨설턴트·법인컨설팅유튜버로도 활동하며, 《가업승계의 비밀》·《대한민국 CEO를 위한 법인경영의 정석》 등 저서 13권을 썼습니다.</p>
-          <p><b>강민수의 주요 경력은 무엇인가요?</b><br>강민수는 현재 KbizLab 강민수 기업성장연구소 대표로 활동하고 있습니다. 주요 경력으로 씨이오파트너스(주) 대표이사, (주)비즈인터페이스 대표이사, 중기이코노미 기업지원단 본부장, 한경경영지원단 본부장을 거쳤습니다. 22년간 기업현장 컨설팅으로 3,000여 개 기업을 방문했고, CEO 특강과 법인컨설턴트 양성교육을 진행해 왔습니다.</p>
-          <p><b>강의 자료는 누구나 받을 수 있나요?</b><br>이 페이지의 자료는 강의 수강생의 개인 학습용입니다. 출처를 밝히는 인용은 환영하지만 무단 복제·재배포는 삼가 주세요.</p>
-          <p><b>강의·자문은 어떻게 신청하나요?</b><br>010-8353-6477 또는 sunstop7@gmail.com으로 문의하시면 일정과 범위를 확인한 뒤 진행합니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="contact">
-        <h2>강의·출강 문의</h2>
-        <p>기업 임원·관리자 대상 집체 교육, 컨설팅 연계 워크숍, 온라인 강의로 진행합니다.</p>
-        <div class="contact-grid">
-          <a href="tel:01083536477"><span class="k">PHONE</span><span class="v">010-8353-6477</span></a>
-          <a href="mailto:sunstop7@gmail.com"><span class="k">EMAIL</span><span class="v">sunstop7@gmail.com</span></a>
-          <a href="https://www.youtube.com/@KbizLab기업성장연구소"><span class="k">YOUTUBE</span><span class="v">@KbizLab기업성장연구소</span></a>
-          <a href="https://blog.naver.com/sunstop7"><span class="k">BLOG</span><span class="v">blog.naver.com/sunstop7</span></a>
-        </div>
-      </div>
-    </section>
-
+    <b>KbizLab 수강생 자료실</b>
+    <a href="https://kbizlab.co.kr/">홈페이지</a>
   </div>
+</header>
+
+<main class="wrap">
+  <section class="note-card">
+    <h1>자료실은 새 교안으로 개편 준비 중입니다</h1>
+    <p>확인되었습니다. 기존 강의 요약 자료는 품질을 새로 잡아 다시 만들고 있습니다.</p>
+    <p>새 교안이 준비되면 <b>수강생·도서 구매 인증자</b>께 개별 안내드립니다.
+       필요한 자료가 있으면 아래 연락처로 알려 주세요. 먼저 챙겨 드리겠습니다.</p>
+    <p class="contact">
+      <b>KbizLab 강민수 기업성장연구소</b><br>
+      전화 010-8353-6477 · 메일 sunstop7@gmail.com<br>
+      홈페이지 kbizlab.co.kr
+    </p>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="note">
-      <b>이용 안내</b> — 본 자료는 강의 수강생의 개인 학습용입니다. 출처를 밝히는 인용은 환영하지만 무단 복제·재배포·상업적 이용은 삼가 주세요.
-      세법·지원제도 요건은 개정이 잦으므로, 실제 의사결정 전에 최신 기준과 전문가(세무사·변호사·노무사) 검토를 확인하세요.
-      본 자료는 일반 정보 제공을 목적으로 하며 특정 회사에 대한 세무·법률 자문이 아닙니다.
-    </div>
-    <div class="copy">
-      <span>© KbizLab 강민수 기업성장연구소</span>
-      <span>법인컨설팅 강의·수강생 자료실</span>
-      <span><a href="https://kbizlab.co.kr/">공식 홈페이지 kbizlab.co.kr</a></span>
-    </div>
-  </div>
+<footer class="wrap site-foot">
+  © KbizLab 강민수 기업성장연구소 · 기업성장 · 지배구조 · 승계 전략 자문
 </footer>
 
+<script src="js/gate.js"></script>
 </body>
 </html>
